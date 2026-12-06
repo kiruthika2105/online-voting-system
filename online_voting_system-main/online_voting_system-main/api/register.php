@@ -17,6 +17,15 @@
             </script>';
     }
     else{
+        $image = basename($image);
+        $ext = strtolower(pathinfo($image, PATHINFO_EXTENSION));
+        if(!in_array($ext, array("jpg", "jpeg", "png", "gif"), true)){
+            echo '<script>
+                    alert("Only JPG, PNG or GIF images are allowed!");
+                    window.location = "../routes/register.php";
+                </script>';
+            exit;
+        }
         move_uploaded_file($tmp_name,"../uploads/$image");
         $insert = mysqli_query($connect, "insert into user (name, mobile, password, address, photo, status, votes, role) values('$name', '$mobile', '$pass', '$add', '$image', 0, 0, '$role') ");
         if($insert){
